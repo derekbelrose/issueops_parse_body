@@ -1,0 +1,14 @@
+{
+  "bug_type": "Critical Bug",
+  "project_name": "Issue Ops Parser",
+  "reporter": "GitHub User",
+  "priority": "High",
+  "affected_version": "1.2.3",
+  "environment": "Production",
+  "steps_to_reproduce": "1. Navigate to the homepage\n2. Click on the submit button\n3. Fill out the form\n4. Observe the error",
+  "expected_behavior": "The form should display proper validation messages and process the submission correctly.",
+  "actual_behavior": "The application crashes with a 500 internal server error.",
+  "additional_context": "This issue only occurs on mobile devices using Chrome browser version 91 or higher.",
+  "browser": "Chrome 91",
+  "operating_system": "iOS 14.6"
+}

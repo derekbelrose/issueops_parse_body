@@ -1,0 +1,20 @@
+name: 'Parse Issue Body'
+description: 'Parse GitHub issue template bodies into key-value pairs with snake_case keys'
+author: 'GitHub'
+
+inputs:
+  issue-number:
+    description: 'The issue number to parse'
+    required: true
+  github-token:
+    description: 'GitHub token for API access'
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  parsed-data:
+    description: 'JSON object with parsed key-value pairs from issue body'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

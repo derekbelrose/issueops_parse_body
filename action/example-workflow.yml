@@ -1,0 +1,55 @@
+name: Parse Issue Body Example
+
+on:
+  issues:
+    types: [opened, edited]
+
+jobs:
+  parse-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      - name: Parse Issue Body
+        id: parse
+        uses: ./action
+        with:
+          issue-number: ${{ github.event.issue.number }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Display Parsed Data
+        run: |
+          echo "Full parsed data:"
+          echo '${{ steps.parse.outputs.parsed-data }}' | jq .
+          
+      - name: Access Specific Fields
+        env:
+          PARSED_DATA: ${{ steps.parse.outputs.parsed-data }}
+        run: |
+          # Extract specific fields from the JSON
+          PROJECT_NAME=$(echo "$PARSED_DATA" | jq -r '.project_name // "N/A"')
+          PRIORITY=$(echo "$PARSED_DATA" | jq -r '.priority // "N/A"')
+          BUG_TYPE=$(echo "$PARSED_DATA" | jq -r '.bug_type // "N/A"')
+          
+          echo "Project Name: $PROJECT_NAME"
+          echo "Priority: $PRIORITY" 
+          echo "Bug Type: $BUG_TYPE"
+          
+      - name: Use in Conditional Logic
+        if: contains(fromJSON(steps.parse.outputs.parsed-data).priority, 'High')
+        run: |
+          echo "This is a high priority issue - taking action!"
+          # Add your high-priority issue handling logic here
+      
+      - name: Create Summary
+        run: |
+          cat >> $GITHUB_STEP_SUMMARY << EOF
+          ## Issue Parsing Results
+          
+          **Issue #${{ github.event.issue.number }}** has been parsed:
+          
+          \`\`\`json
+          ${{ steps.parse.outputs.parsed-data }}
+          \`\`\`
+          EOF

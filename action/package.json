@@ -1,0 +1,43 @@
+{
+  "name": "issue-body-parser-action",
+  "version": "1.0.0",
+  "description": "TypeScript GitHub Action to parse issue template bodies into key-value pairs",
+  "main": "lib/main.js",
+  "scripts": {
+    "build": "tsc",
+    "package": "npm run build && ncc build lib/main.js --source-map --license licenses.txt -o dist",
+    "test": "jest",
+    "all": "npm run build && npm run package && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/derekbelrose-playground/issueops_parse_body.git"
+  },
+  "keywords": [
+    "actions",
+    "node",
+    "setup",
+    "github",
+    "issues",
+    "parser"
+  ],
+  "author": "GitHub",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.10.1",
+    "@actions/github": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.4",
+    "@types/node": "^20.5.1",
+    "@vercel/ncc": "^0.36.1",
+    "jest": "^29.6.4",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.1.6"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": ["**/__tests__/**/*.test.ts", "**/?(*.)+(spec|test).ts"]
+  }
+}
